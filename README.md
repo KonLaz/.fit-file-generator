@@ -83,6 +83,40 @@ Note: exact folder behavior can vary by device model and firmware.
 - `npm run dev` - start local development server
 - `npm run lint` - run lint checks
 - `npm run build` - production build verification
+- `npm run export:fit -- workout.json output.fit --ftp 250` - generate and decode-check a FIT workout without starting the website (Node.js 24+)
+- `npm run test:wahoo` - test OAuth, callback forwarding, plan mapping and scheduling with simulated provider responses
+
+## Local cycling coach skill
+
+The skill source lives in `skills/cycling-coach/`. It coaches from confirmed rider context, uses a supported connection for completed-ride analysis, and generates files with the same workout model and Garmin encoder as the website. It depends on this checkout and its installed npm dependencies. Its generator reference contains this Mac's absolute checkout path; update that reference if the repository moves.
+
+For discovery outside this project, install or symlink that skill directory into your local skill directory. In ChatGPT Work select `@cycling-coach`; in Codex use `$cycling-coach`. If it does not appear, restart the app. Use a local task with access to this checkout.
+
+Example: "Use the cycling coach to review my last four weeks and create my next workout as a FIT file." The coach will ask for missing FTP, goals, availability, and recovery context. It will explain when ride history is not yet connected.
+
+Wahoo/ELEMNT access uses the local PKCE OAuth scripts. Wahoo requires an HTTPS redirect URI: deploy this app's `/api/wahoo/callback` route, then register `https://fit-file-generator-klazarov.vercel.app/api/wahoo/callback` in the Wahoo developer app. The hosted route forwards the authorization result to the fixed local listener; token exchange remains on the Mac. Keep **Confidential?** set to **No** for PKCE and choose a unique app name.
+
+For ride analysis allow `user_read workouts_read`. To schedule workouts also allow `plans_read plans_write workouts_write`, then sign in using `--write`:
+
+```bash
+node scripts/wahoo-auth.mts YOUR_PUBLIC_APP_CLIENT_ID --write
+node scripts/wahoo-history.mts 28
+```
+
+Omit `--write` for read-only access. Override the deployment with `--redirect-uri https://your-host/api/wahoo/callback` when needed. The URI must match the registered URL exactly.
+
+To preview a scheduled session, then publish it when requested:
+
+```bash
+node scripts/wahoo-schedule.mts workout.json --at 2026-11-14T08:00:00-06:00 --ftp 250
+node scripts/wahoo-schedule.mts workout.json --at 2026-11-14T08:00:00-06:00 --ftp 250 --publish
+```
+
+Cloud scheduling uses Wahoo plan JSON derived from the same workout model as the FIT export. It creates/reuses a plan, schedules a workout referencing it, and verifies the write. A local receipt blocks duplicate or uncertain retries. Power/open targets are supported; HR-zone targets must be changed before cloud scheduling. Wahoo documents visibility on the BOLT for today through the next six days; sync Planned Workouts on the device after scheduling. Live device sync is not verified by an API success.
+
+See `skills/cycling-coach/references/connections.md` for setup requirements and data coverage limitations. Live account access must be verified after sign-in; no credentials ship with the project. Strava analysis requires its official supported MCP connection, which is not configured here.
+
+Private profiles, reviews, credentials, and generated files belong under the ignored `cycling-data/` directory. The history command outputs selected ride summaries without GPS or identity fields. FIT generation alone does not upload or sync a workout; Wahoo publishing is a separate requested action.
 
 ## Local docs
 

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local docs (intentionally untracked)
 /docs/
+
+# Private cycling profile, training history, and generated workouts
+/cycling-data/

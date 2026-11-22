@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "export:fit": "node scripts/export-workout.mts",
+    "test:wahoo": "node --test scripts/wahoo.test.mts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

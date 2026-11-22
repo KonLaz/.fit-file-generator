@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cycling Coach"
+  short_description: "Review cycling training and create FIT workouts"
+  default_prompt: "Use $cycling-coach to review my recent cycling training and create my next workout as a FIT file."
