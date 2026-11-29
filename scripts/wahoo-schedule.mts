@@ -15,7 +15,14 @@ async function wahooRequest(path: string, token: string, parameters?: Record<str
     signal: AbortSignal.timeout(30_000),
     redirect: "error",
   });
-  if (!response.ok) throw new Error(`Wahoo ${parameters ? "write" : "read"} failed (HTTP ${response.status}). Check app approval and read/write scopes; do not retry a write blindly.`);
+  if (!response.ok) {
+    let validation = "";
+    if (response.status === 422) {
+      const body = await response.json().catch(() => null);
+      if (typeof body?.error === "string") validation = ` ${body.error.replaceAll(token, "[redacted]").slice(0, 500)}`;
+    }
+    throw new Error(`Wahoo ${parameters ? "write" : "read"} failed (HTTP ${response.status}).${validation} Check app approval and read/write scopes; do not retry a write blindly.`);
+  }
   return response.json();
 }
 

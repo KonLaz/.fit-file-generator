@@ -11,6 +11,7 @@ export function toWahooPlan(workout: Workout, ftpWatts?: number) {
   return {
     header: {
       name: workout.name,
+      description: `Structured cycling session: ${workout.name}.`,
       version: "1.0.0",
       duration_s: totalDurationSec(workout),
       workout_type_family: 0,

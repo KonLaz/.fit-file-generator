@@ -85,6 +85,7 @@ Note: exact folder behavior can vary by device model and firmware.
 - `npm run build` - production build verification
 - `npm run export:fit -- workout.json output.fit --ftp 250` - generate and decode-check a FIT workout without starting the website (Node.js 24+)
 - `npm run test:wahoo` - test OAuth, callback forwarding, plan mapping and scheduling with simulated provider responses
+- `node scripts/wahoo-activity.mts WORKOUT_ID --workout planned.json --ftp 250` - review recorded cycling laps against an explicitly selected plan (example FTP only)
 
 ## Local cycling coach skill
 
@@ -104,6 +105,10 @@ node scripts/wahoo-history.mts 28
 ```
 
 Omit `--write` for read-only access. Override the deployment with `--redirect-uri https://your-host/api/wahoo/callback` when needed. The URI must match the registered URL exactly.
+
+For interval reviews, use an ID from the history command with `scripts/wahoo-activity.mts`. It retrieves that ride's activity FIT through the official Wahoo API, decodes it in memory with the existing Garmin SDK, and outputs selected lap/session metrics and power-sample availability. Add `--workout path/to/planned.json --ftp WATTS` to compare lap-average power with a candidate plan. The same read scopes suffice; no website deployment or new sign-in is normally needed. Download URLs, GPS, identity fields and raw samples are excluded from the output, and activity files are not saved.
+
+Comparison requires the same number of laps and planned steps, with active durations within five seconds (an extended final lap is reported separately). This supports reviewing structured rides but does not prove plan identity: manual/automatic laps may not correspond to intervals. Unmatched rides retain their recorded lap summaries without invented step alignment. Target checks concern lap-average power, not time in zone or sample-by-sample compliance. Missing sensors remain unknown.
 
 To preview a scheduled session, then publish it when requested:
 

@@ -136,6 +136,7 @@ globalThis.fetch = async (url, request) => {
  if(request.method==='POST'&&path==='/v1/plans') {
   const data = request.body.get('plan[file]');assert.ok(data.startsWith('data:application/json;base64,'));
   const plan = JSON.parse(Buffer.from(data.split(',')[1],'base64'));assert.equal(plan.intervals[0].targets[0].low,125);
+  assert.equal(typeof plan.header.description,'string','Wahoo requires a plan description');assert.ok(plan.header.description.trim());
   return Response.json({id:11});
  }
  if(request.method==='POST'&&path==='/v1/workouts') {

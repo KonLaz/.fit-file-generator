@@ -16,7 +16,11 @@ node /Users/konlaz/GitHub/demos/.fit-file-generator/scripts/export-workout.mts \
 
 The number 250 is an example, not Konstantin's FTP. Use his confirmed current FTP. The command resolves percentage targets into watts with the same rounding as the builder UI. It refuses percentage targets without `--ftp`. Absolute watt, heart-rate zone, and open targets do not require FTP. The device's HR-zone configuration determines zone boundaries.
 
+Use the dated working FTP in the private profile; if it is provisional, say so. FTP is the scaling reference, not a demand to ride at FTP throughout the session. Both the FIT command and Wahoo mapper resolve percentage targets to rounded whole watts, so prescriptions remain absolute watt bands rather than depending on the device's current FTP setting. Neither command changes the Wahoo account's FTP.
+
 The command validates the existing Workout model, encodes with `src/lib/fit-export.ts`, decodes for a structural verification, and saves only on success. It refuses to overwrite existing output; choose a new filename when revising a session. Success prints JSON containing `path`, `durationSec`, `stepCount`, `bytes`, and `verified: true`. Link `path` in the response. Structural verification does not prove compatibility with every device/firmware.
+
+For paired FIT/Wahoo delivery, keep one canonical Workout JSON per session and check both outputs against it: step count, each duration, total duration and resolved watt bounds. Include every warmup, recovery and cooldown in the total. An expected total alone can hide a wrong individual step. Retain the Wahoo preview and the FTP basis with the weekly files; do not independently rewrite the two workout formats.
 
 ## JSON contract
 

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "export:fit": "node scripts/export-workout.mts",
-    "test:wahoo": "node --test scripts/wahoo.test.mts",
+    "test:wahoo": "node --test scripts/wahoo.test.mts scripts/wahoo-activity.test.mts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
