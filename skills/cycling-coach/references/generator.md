@@ -1,16 +1,15 @@
 # Local FIT generator
 
-Repository on Konstantin's Mac:
-`/Users/konlaz/GitHub/demos/.fit-file-generator`
+Run commands from the repository root located using `SKILL.md`. All paths below are relative to that root.
 
-Requires Node.js 24 or later (native TypeScript support) and the repository's installed npm dependencies. If the repository moves, update this reference. The skill depends on this local checkout and does not bundle a second encoder. No Next.js server or public deployment is required.
+Requires Node.js 24 or later (native TypeScript support) and the repository's installed npm dependencies. The skill depends on this local checkout and does not bundle a second encoder. No Next.js server or public deployment is required.
 
 Create the ignored `cycling-data/workouts/` directory when needed. Write the workout as JSON there, then run:
 
 ```bash
-node /Users/konlaz/GitHub/demos/.fit-file-generator/scripts/export-workout.mts \
-  /Users/konlaz/GitHub/demos/.fit-file-generator/cycling-data/workouts/session.json \
-  /Users/konlaz/GitHub/demos/.fit-file-generator/cycling-data/workouts/session.fit \
+node scripts/export-workout.mts \
+  cycling-data/workouts/session.json \
+  cycling-data/workouts/session.fit \
   --ftp 250
 ```
 

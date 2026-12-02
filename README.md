@@ -89,7 +89,7 @@ Note: exact folder behavior can vary by device model and firmware.
 
 ## Local cycling coach skill
 
-The skill source lives in `skills/cycling-coach/`. It coaches from confirmed rider context, uses a supported connection for completed-ride analysis, and generates files with the same workout model and Garmin encoder as the website. It depends on this checkout and its installed npm dependencies. Its generator reference contains this Mac's absolute checkout path; update that reference if the repository moves.
+The skill source lives in `skills/cycling-coach/`. It coaches from confirmed rider context, uses a supported connection for completed-ride analysis, and generates files with the same workout model and Garmin encoder as the website. It depends on this checkout and its installed npm dependencies. It locates the checkout from the skill's real directory, following installation symlinks, and runs commands from the repository root.
 
 For discovery outside this project, install or symlink that skill directory into your local skill directory. In ChatGPT Work select `@cycling-coach`; in Codex use `$cycling-coach`. If it does not appear, restart the app. Use a local task with access to this checkout.
 
