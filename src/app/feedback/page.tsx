@@ -50,16 +50,10 @@ export default function FeedbackPage() {
 
           <div className="mt-5 flex flex-wrap gap-2">
             <a
-              href="mailto:konstantin.lazarov@hotmail.com?subject=Workout%20Builder%20Feedback"
+              href="https://github.com/KonLaz/.fit-file-generator/issues/new"
               className="inline-flex h-10 items-center justify-center border border-[var(--foreground)] bg-[var(--accent)] px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition hover:brightness-95"
             >
-              Send Feedback Email
-            </a>
-            <a
-              href="mailto:konstantin.lazarov@hotmail.com"
-              className="inline-flex h-10 items-center justify-center border border-[var(--line)] bg-white px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] transition hover:bg-[var(--surface)]"
-            >
-              Contact
+              Open a GitHub Issue
             </a>
           </div>
         </section>

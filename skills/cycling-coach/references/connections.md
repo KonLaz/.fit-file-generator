@@ -2,6 +2,8 @@
 
 A local Wahoo OAuth, summary and scheduling client is included in the generator repository. Consult the private rider profile and dated verification notes for current account status; successful read access does not establish scheduling permission or BOLT sync. Discover any host-provided Strava tools when needed rather than assuming a plugin is installed.
 
+Run the commands below from the repository root located using `SKILL.md`; file paths are relative to that root.
+
 ## Strava
 
 Use the official Strava MCP connector if it is supported by the host and connected to the rider's own account. Its documented endpoint is `https://mcp.strava.com/mcp`. Do not treat knowing the endpoint as an established connection. Strava's current setup guide lists Claude and Gemini; ChatGPT compatibility has not been established here. A Strava subscription and OAuth authorization are required.
@@ -28,13 +30,13 @@ Sandbox approval, successful token exchange, API read access, actual API writes 
 ### One-time setup on this Mac
 
 1. Open the [Wahoo developer applications page](https://developers.wahooligan.com/applications). Register an application for personal cycling coaching, initially Sandbox if appropriate. Describe the intended use accurately and follow Wahoo's approval requirements if the portal requires review.
-2. Choose a unique app name (for example `konlaz-cycling-coach-2026`). Set **Confidential?** to **No** to enable PKCE. Wahoo's registration form requires HTTPS: set the redirect URI to exactly `https://fit-file-generator-klazarov.vercel.app/api/wahoo/callback`. The callback route must be deployed in that app before sign-in. Allow `user_read workouts_read` and, for scheduling, `plans_read plans_write workouts_write`.
+2. Choose a unique app name (for example `my-cycling-coach-2026`). Set **Confidential?** to **No** to enable PKCE. Wahoo's registration form requires HTTPS: set the redirect URI to exactly `https://fit-file-generator-klazarov.vercel.app/api/wahoo/callback`. The callback route must be deployed in that app before sign-in. Allow `user_read workouts_read` and, for scheduling, `plans_read plans_write workouts_write`.
 3. Obtain the public Client ID. It is not a client secret. Run:
 
    If the ignored local `cycling-data/wahoo-app.json` exists, read its public app metadata to reuse the Client ID and registered redirect URI instead of asking again. This is separate from `wahoo-auth.json`, which contains secrets and must not be read into model context. Verify that the hosted callback is available before starting sign-in.
 
    ```bash
-   node /Users/konlaz/GitHub/demos/.fit-file-generator/scripts/wahoo-auth.mts YOUR_PUBLIC_APP_CLIENT_ID --write
+   node scripts/wahoo-auth.mts YOUR_PUBLIC_APP_CLIENT_ID --write
    ```
 
 4. Open the printed HTTPS authorization URL on this Mac. Let the rider sign in and authorize Wahoo directly; never ask for a password or token in chat. The hosted HTTPS route forwards the authorization result to the fixed local `http://127.0.0.1:43827/callback` listener. Register the HTTPS URL, not the local listener. PKCE verification and token exchange happen on the Mac. The hosted route has no token exchange or storage and sets no-store and no-referrer headers. The listener checks OAuth state and times out after five minutes. If running through an execution tool, keep the process/session alive and communicate while waiting. For another deployment, pass `--redirect-uri https://your-host/api/wahoo/callback`, matching the registered URL exactly. Never work around a certificate warning.
@@ -52,7 +54,7 @@ Sandbox approval, successful token exchange, API read access, actual API writes 
 ### Read ride history
 
 ```bash
-node /Users/konlaz/GitHub/demos/.fit-file-generator/scripts/wahoo-history.mts 28
+node scripts/wahoo-history.mts 28
 ```
 
 The argument is a lookback in days, default 28, range 1–90. It retrieves up to ten pages and outputs only completed cycling summaries, with provider-reported duration, distance, ascent, power, normalized power, TSS, heart rate, cadence, work, and manual/edited flags. It excludes GPS, names, email, profile data, raw streams, download URLs, and planned-only workouts. Unknown metrics remain null. E-bike rides are included with their type ID and must be interpreted accordingly.
@@ -64,7 +66,7 @@ Check `coverageComplete`: false means pagination was capped and the window may b
 The history command remains summary-only. For a selected completed ride, use:
 
 ```bash
-node /Users/konlaz/GitHub/demos/.fit-file-generator/scripts/wahoo-activity.mts WORKOUT_ID \
+node scripts/wahoo-activity.mts WORKOUT_ID \
   --workout /absolute/path/to/the/candidate-workout.json --ftp 250
 ```
 
@@ -87,8 +89,8 @@ The live plan validator requires a nonempty `header.description`, even though th
 Preview without API access:
 
 ```bash
-node /Users/konlaz/GitHub/demos/.fit-file-generator/scripts/wahoo-schedule.mts \
-  /Users/konlaz/GitHub/demos/.fit-file-generator/cycling-data/workouts/session.json \
+node scripts/wahoo-schedule.mts \
+  cycling-data/workouts/session.json \
   --at 2026-11-24T18:30:00+01:00 --ftp 250
 ```
 
